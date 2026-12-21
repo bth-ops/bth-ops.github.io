@@ -1,7 +1,8 @@
 ---
 title: 'kmom01: Första inloggningen'
-description: En tom server på internet, och den attackeras redan. Terminalen, ssh, Unix och ett första bash-skript.
+description: En tom server på internet, och den attackeras redan. Nycklar och ssh, Unix från terminalen, vim och tmux, och en första titt på Hallen.
 revision:
+  "2026-12-21": (B, mos) Intro, Hallen, issues och redovisningstext; läsmaterialet saknas än.
   "2026-12-12": (A, mos) Mall, inget innehåll ännu.
 ---
 
@@ -9,18 +10,34 @@ import Figure from '@components/CustomFigure.astro';
 import YouTube from '@components/YouTube.astro';
 
 :::caution[Under arbete]
-Kursmomentet är en mall. Rubrikerna visar hur sidan blir; innehållet kommer.
+Läsmaterial, slides och fördjupning saknas än. Intro, issues och redovisningstext gäller.
 :::
 
-En tom server på internet, och den attackeras redan. Terminalen, ssh, Unix och ett första bash-skript. Kursmomentet är en vecka på cirka 20 timmar per vecka.
+En tom server på internet, och den attackeras redan. Nycklar och ssh, Unix från terminalen, vim och tmux, och en
+första titt på Hallen. Kursmomentet är en vecka på cirka 20 timmar per vecka.
 
-{/* TODO: två eller tre stycken om vad veckan handlar om och varför, och vad du har när du är klar. */}
+Du får en egen server, en Ubuntu-maskin i BTH:s moln med en publik IP-adress. Den är tom: inga tjänster, inga
+användare utom din, bara ssh. Du skapar ett nyckelpar, läraren lägger in din publika nyckel och svarar med serverns
+adress och fingerprint, och sedan loggar du in.
+
+Resten av veckan lär du känna maskinen. Du hittar runt i filsystemet, läser loggar och konfiguration, ser vilka
+användare och processer som finns, uppdaterar paketen, redigerar filer i vim och låter arbetet leva vidare i tmux när
+ssh bryts. Allt sker i terminalen, och det är så du kommer att arbeta med servern resten av kursen.
+
+Redan första dagen knackar någon på dörren. Servern har en publik adress, och robotar på internet provar att logga in
+med lösenord dygnet runt. Du räknar försöken i loggen och ser varför servern bara tar emot nycklar.
+
+När du är klar har du en server du loggar in på med ett kort alias, en bild av vad som finns på den och var, och
+vanan att läsa loggen när du undrar vad som händer.
 
 ## I Hallen
 
-Ingen avatar än. Du ser Hallen och bestämmer dig för vem du vill bli.
+Ingen avatar än. Du tittar på ett skift i Hallen, serverhallen på kursservern Torget, och läser reglerna: hur ofta
+skiften går, vad sakerna i hallen är och vad som händer med en avatar vars server inte svarar. Du väljer också ett
+namn till din avatar.
 
-{/* TODO: vad som är nytt i Hallen den här veckan, vilka skift som gäller och vad avataren behöver kunna. */}
+Från kmom03 är det din server som styr avataren, med kod, en runda var tionde sekund under ett skift. Webbläsaren
+tittar bara.
 
 ## Issues
 
@@ -29,18 +46,26 @@ issuen medan du arbetar, och stäng den när du anser att den är klar.
 
 | Issue | Namn | Vad du gör |
 |---|---|---|
-| 01‑10 | `todo` | TODO |
-| 01‑20 | `todo` | TODO |
+| 01‑10 | `ssh-key` | Skapar ett nyckelpar och lägger den publika nyckeln i repot; läraren skapar din server |
+| 01‑20 | `first-login` | Loggar in första gången, jämför serverns fingerprint och gör ett alias i `~/.ssh/config` |
+| 01‑30 | `unix-tour` | Hittar runt i filsystemet med `ls`, `cd`, `less`, `grep`, `find` och `man` |
+| 01‑40 | `users-and-sudo` | Användare, grupper och `sudo`, rättigheter med `chmod` och `chown` |
+| 01‑50 | `packages-and-processes` | Uppdaterar paketen med `apt`, ser vad som körs med `ps`, `top` och `kill` |
+| 01‑60 | `editor-and-tmux` | Redigerar en fil i vim och låter en tmux-session överleva att ssh bryts |
+| 01‑70 | `who-knocks` | Räknar inloggningsförsöken i `auth.log` med `grep`, `sort` och `uniq -c` |
+| 01‑80 | `watch-the-hall` | Tittar på ett skift i Hallen, läser reglerna och väljer namn till din avatar |
 
 Valfria issues och sidouppdrag, gör dem om du vill träna mer:
 
 | Issue | Namn | Vad du gör |
 |---|---|---|
-| 01‑90 | `todo` | TODO |
+| 01‑90 | `dotfiles` | Alias, historik med tid och en egen prompt, en `~/.vimrc`, sparat i `dotfiles/` i repot |
 
 ## Läsmaterial
 
 Artiklarna i kursrepots `doc/` kompletterar issues: de förklarar begreppen som issues använder.
+
+{/* TODO: artiklar om ssh och nycklar, filsystemet, användare och rättigheter, vim och tmux. */}
 
 | Hör till | Artikel | Om |
 |---|---|---|
@@ -72,13 +97,23 @@ Det här behöver du inte läsa för att klara veckans issues. Läs det som intr
 
 ## Redovisningstext
 
-Skriv din redovisningstext i `report/kmom01.md` i ditt repo. Det är din egen reflektion över veckan, inte ett
-förhör: vad som var nytt, vad som var svårt och vad som klarnade. Ungefär en A4-sida, på svenska eller engelska.
+Skriv din redovisningstext i `report/kmom01.md` i ditt repo, under rubrikerna som redan finns där. Hur en
+redovisningstext ser ut och vad som räknas står i [Skriv redovisningstext](/studieguide/redovisningstext/).
 
-Punkterna nedan kan hjälpa dig att komma igång. Du behöver inte ta upp alla.
+**Rubrikerna du ska ha med**, minst tre meningar under varje:
 
-- TODO
-- Vad är din viktigaste insikt (TIL, Today I Learned) från veckan?
+- `## Knackningarna`: Hur många inloggningsförsök hittade du i `auth.log`? Visa kommandot och utskriften, och skriv vad
+  siffran säger om att ha en server på internet.
+- `## Nycklarna`: Varför tar servern bara emot nycklar och inte lösenord? Vad skyddar `known_hosts` mot, och vad hade
+  hänt om du inte jämförde fingerprinten?
+- `## TIL`: Din viktigaste insikt från veckan (Today I Learned). En mening räcker.
+
+**Om du vill skriva mer**, under egna rubriker:
+
+- Vilket kommando från veckan kommer du att använda mest? Hur kändes vim och tmux?
+- Vad var svårast, och hur kom du förbi det?
+
+Hela texten minst 300 ord, kod och utskrifter oräknade.
 
 ## Inlämning
 
