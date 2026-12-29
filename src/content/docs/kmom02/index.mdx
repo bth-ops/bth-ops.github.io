@@ -1,7 +1,8 @@
 ---
 title: 'kmom02: Tjänster och containrar'
-description: systemd, Docker och Docker Compose, Caddy och den första tjänsten över HTTPS.
+description: Ett första bash-skript, systemd och en timer, en brandvägg, Docker och Compose, och Caddy med HTTPS.
 revision:
+  "2026-12-29": (B, mos) Intro, Hallen och issues; läsmaterialet saknas än.
   "2026-12-12": (A, mos) Mall, inget innehåll ännu.
 ---
 
@@ -9,18 +10,31 @@ import Figure from '@components/CustomFigure.astro';
 import YouTube from '@components/YouTube.astro';
 
 :::caution[Under arbete]
-Kursmomentet är en mall. Rubrikerna visar hur sidan blir; innehållet kommer.
+Läsmaterial, slides och fördjupning saknas än. Intro, issues och redovisningstext gäller.
 :::
 
-systemd, Docker och Docker Compose, Caddy och den första tjänsten över HTTPS. Kursmomentet är en vecka på cirka 20 timmar per vecka.
+Ett första bash-skript, systemd och en timer, en brandvägg, Docker och Compose, och Caddy med HTTPS. Kursmomentet är
+en vecka på cirka 20 timmar per vecka.
 
-{/* TODO: två eller tre stycken om vad veckan handlar om och varför, och vad du har när du är klar. */}
+I kmom01 frågade du servern en sak i taget. Nu skriver du ditt första bash-skript, `server-facts`, som samlar svaren i
+en körning, och låter systemd köra det varje timme med en timer. Skriptet bor i ditt repo, och du kopierar det till
+servern med `scp`.
+
+Sedan stänger du servern. Brandväggen `ufw` släpper bara in ssh, och du lär dig regeln som håller dig kvar: tillåt ssh
+innan du slår på brandväggen, och ha en andra inloggning öppen medan du ändrar.
+
+Därefter kommer containrarna. Du installerar Docker, kör en webbserver i en container och beskriver den i en
+`compose.yaml` i repot. Framför den ställer du Caddy, som hämtar ett certifikat från Let's Encrypt själv, och du
+öppnar port 80 och 443. Veckan slutar med en egen vakt, `disk-watch`, som du skriver själv utan facit: ett skript som
+larmar när disken blir full eller inloggningsförsöken blir för många, kört av en egen timer.
+
+När du är klar svarar din server på sitt namn över HTTPS, med ett certifikat som alla webbläsare litar på, bakom en
+brandvägg som bara släpper in det du har valt, och två timers som arbetar åt dig.
 
 ## I Hallen
 
-Introduktionen: din server svarar på Torgets kontroll av HTTPS.
-
-{/* TODO: vad som är nytt i Hallen den här veckan, vilka skift som gäller och vad avataren behöver kunna. */}
+Ingenting nytt i Hallen den här veckan. Men det du bygger är det som avataren behöver: från kmom03 kör din app i
+Docker bakom Caddy, och Torget pratar med din server över HTTPS på dess namn.
 
 ## Issues
 
@@ -29,22 +43,30 @@ issuen medan du arbetar, och stäng den när du anser att den är klar.
 
 | Issue | Namn | Vad du gör |
 |---|---|---|
-| 02‑10 | `todo` | TODO |
-| 02‑20 | `todo` | TODO |
+| 02‑10 | `server-facts` | Skriver ditt första bash-skript, som visar system, minne, disk, användare och uppdateringar; kopierar det med `scp` och kör det på servern |
+| 02‑20 | `systemd` | Läser tjänster med `systemctl` och `journalctl`, och skriver en egen tjänst och en timer som kör `server-facts` varje timme |
+| 02‑30 | `firewall` | Slår på `ufw` så att bara ssh kommer in, utan att låsa ute dig själv |
+| 02‑40 | `docker` | Installerar Docker, kör en webbserver i en container, ser vad en volym sparar, och beskriver samma tjänst i `compose.yaml` |
+| 02‑50 | `caddy-https` | Ställer Caddy framför webbservern, öppnar port 80 och 443 och får ett certifikat från Let's Encrypt |
+| 02‑60 | `disk-watch` | Skriver på egen hand ett skript som larmar om disken och de misslyckade inloggningarna, och en timer som kör det |
 
 Valfria issues och sidouppdrag, gör dem om du vill träna mer:
 
 | Issue | Namn | Vad du gör |
 |---|---|---|
-| 02‑90 | `todo` | TODO |
+| 02‑90 | `landing-page` | En egen startsida om dig och ditt system, med en stilmall, bakom Caddy |
+| 02‑91 | `security-headers` | HTTP-huvuden i Caddy som skyddar i webbläsaren, och bort med de som avslöjar programvaran |
+| 02‑92 | `look-at-tls` | Tittar på certifikatet och kedjan med `openssl`, och på varför din dator litar på dem |
 
 ## Läsmaterial
 
 Artiklarna i kursrepots `doc/` kompletterar issues: de förklarar begreppen som issues använder.
 
+{/* TODO: artiklar om systemd, brandväggen, Docker och Compose, Caddy och certifikat. */}
+
 | Hör till | Artikel | Om |
 |---|---|---|
-| Issue 02-10 | TODO | TODO |
+| Issue 02-10 | [Bash scripts](https://github.com/bth-ops/ops-template/blob/main/doc/bash-scripts.md) (`doc/bash-scripts.md`) | Variabler och citattecken, `$( )`, funktioner, argument, `if`, felkoder och `shellcheck` |
 
 ## Självstudier med slides
 
