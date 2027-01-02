@@ -29,8 +29,13 @@ issuen medan du arbetar, och stäng den när du anser att den är klar.
 
 | Issue | Namn | Vad du gör |
 |---|---|---|
-| 03‑10 | `todo` | TODO |
-| 03‑20 | `todo` | TODO |
+| 03‑10 | `run-locally` | Kör appen och Torget-mocken på din egen dator, ser vad `api`, `worker`, `mariadb` och `redis` gör, och följer en runda från anrop till svar |
+| 03‑20 | `deploy-by-hand` | Klonar repot till servern med en deploy key, skriver `.env` med hemligheterna och startar appen bakom Caddy med certifikat |
+| 03‑30 | `attach` | Loggar in på Torget, kopplar in servern med din API-nyckel och skickar din avatar |
+| 03‑40 | `dns` | Följer ett namn till en adress med `dig`, och ser hur containrarna hittar varandra med Dockers DNS |
+| 03‑50 | `first-rule` | Skriver på egen hand en första regel i avatarens hjärna: undvik buggar, gå mot patchar, minns och räkna |
+| 03‑60 | `first-shift` | Följer din avatar under ett riktigt skift, i Hallen, i loggarna, i Redis och i MariaDB, och justerar regeln |
+| 03‑70 | `submit-1` | Kör kontrollen lokalt och mot servern, skriver klart redovisningstexten och lämnar in |
 
 Valfria issues och sidouppdrag, gör dem om du vill träna mer:
 
@@ -97,7 +102,19 @@ version du vill lämna in och pusha den.
 
 1. Stäng alla obligatoriska issues, och de valfria som du har gjort klart.
 2. Skriv klart din redovisningstext i `report/kmom03.md` och ta bort platshållartexten.
-3. Kör kontrollen mot Torget-mocken och se att den går igenom.
-4. Skapa inlämningsgrenen och pusha den.
+3. Kör kontrollen, lokalt mot Torget-mocken och mot din server, och se att den går igenom:
 
-{/* TODO: exakta kommandon när startkoden och kontrollkörningen finns. */}
+   ```bash
+   tools/check kmom03
+   tools/check -u https://<din server> kmom03
+   ```
+
+4. Pusha allt och skapa inlämningsgrenen från den version du lämnar in:
+
+   ```bash
+   git push
+   git push origin HEAD:bth/submit/kmom03
+   ```
+
+   Vill du lämna in igen efter en ändring kör du samma kommandon igen, så flyttas grenen. Stegen i detalj står i
+   issue `03-70`.
